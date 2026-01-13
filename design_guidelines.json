@@ -1,0 +1,144 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "PiVPN Command Center",
+      "persona": "E1 - The Anti-AI Designer",
+      "aesthetic": "Cyberpunk Terminal / Retro-Futurism",
+      "emotional_tone": "Stealthy, Powerful, Technical, Control-Room",
+      "key_principles": [
+        "Data is Art: Raw terminal outputs are the hero content",
+        "Function over Form: High density, low latency visuals",
+        "Visual Feedback: Every action has an immediate, technical response",
+        "Darkness is Default: No light mode. We live in the shell"
+      ]
+    },
+    "typography": {
+      "primary_font": "JetBrains Mono",
+      "secondary_font": "Space Grotesk",
+      "import_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap",
+      "usage": {
+        "headings": "Space Grotesk (Uppercase, Wide Tracking)",
+        "body": "JetBrains Mono (The workhorse)",
+        "code": "JetBrains Mono",
+        "ui_elements": "JetBrains Mono (Buttons, Badges)"
+      }
+    },
+    "colors": {
+      "palette": {
+        "background": "#050505",
+        "surface": "#0A0A0A",
+        "surface_highlight": "#111111",
+        "border": "#262626",
+        "primary": "#22c55e",
+        "primary_glow": "rgba(34, 197, 94, 0.5)",
+        "secondary": "#3b82f6",
+        "accent": "#facc15",
+        "destructive": "#ef4444",
+        "text_primary": "#e5e5e5",
+        "text_secondary": "#a3a3a3",
+        "text_muted": "#525252"
+      },
+      "semantic": {
+        "success": "#22c55e",
+        "warning": "#facc15",
+        "error": "#ef4444",
+        "info": "#3b82f6",
+        "terminal_bg": "#000000",
+        "terminal_text": "#22c55e"
+      }
+    },
+    "spacing": {
+      "scale": "Tailwind Default",
+      "strategy": "Dense for data, spacious for layout containers. Use p-6 for cards, p-2 for data cells."
+    },
+    "visual_enhancers": {
+      "borders": "1px solid #262626",
+      "radius": "0px (Sharp edges) or 2px (Micro-rounded)",
+      "shadows": "0 0 20px rgba(34, 197, 94, 0.1) (Neon Glow)",
+      "glassmorphism": "backdrop-blur-md bg-black/80 border-b border-white/10",
+      "scanlines": "Overlay with repeating linear gradient for retro CRT effect (optional)"
+    }
+  },
+  "components": {
+    "buttons": {
+      "style": "Sharp edges, uppercase text, tracking-widest.",
+      "variants": {
+        "default": "bg-primary text-black hover:bg-primary/90 hover:shadow-[0_0_15px_rgba(34,197,94,0.6)] transition-all",
+        "outline": "border border-primary text-primary hover:bg-primary/10",
+        "ghost": "text-muted-foreground hover:text-primary hover:bg-primary/5",
+        "destructive": "bg-destructive/20 text-destructive border border-destructive hover:bg-destructive/30"
+      }
+    },
+    "cards": {
+      "style": "bg-surface border border-border relative overflow-hidden",
+      "header": "border-b border-border bg-surface_highlight p-3 flex justify-between items-center",
+      "content": "p-6"
+    },
+    "inputs": {
+      "style": "bg-black border-b border-border focus:border-primary focus:ring-0 rounded-none px-4 py-2 font-mono text-sm placeholder:text-muted-foreground/50"
+    },
+    "terminal_window": {
+      "style": "bg-black border border-border font-mono text-sm p-4 h-[400px] overflow-y-auto text-green-500 shadow-inner",
+      "features": "Blinking cursor, timestamp prefix, auto-scroll to bottom"
+    },
+    "status_indicator": {
+      "connected": "w-2 h-2 rounded-full bg-green-500 shadow-[0_0_10px_#22c55e]",
+      "disconnected": "w-2 h-2 rounded-full bg-red-500 shadow-[0_0_10px_#ef4444]",
+      "connecting": "w-2 h-2 rounded-full bg-yellow-500 animate-pulse"
+    }
+  },
+  "layout_strategy": {
+    "structure": "Sidebar Navigation (Left) + Main Content Area (Right)",
+    "grid_system": "Bento Grid (CSS Grid)",
+    "responsive": "Sidebar collapses to bottom nav or hamburger menu on mobile",
+    "z_index": {
+      "toast": 50,
+      "modal": 40,
+      "header": 30,
+      "content": 10
+    }
+  },
+  "pages": {
+    "dashboard": {
+      "layout": "Grid with 3 columns. Col 1: Server Status & Selection. Col 2-3: Active Terminal / Logs.",
+      "key_elements": [
+        "Server Selector (Dropdown)",
+        "Connection Status (Top Right)",
+        "Quick Actions (Add Profile, Kill Switch)",
+        "Live Terminal Output (Dominant Element)"
+      ]
+    },
+    "profiles": {
+      "layout": "Data Table with 'Action' column",
+      "features": "Search bar, Filter by status (Enabled/Disabled), Bulk actions"
+    }
+  },
+  "assets": {
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/7688543/pexels-photo-7688543.jpeg",
+        "category": "background",
+        "description": "Cyberpunk city night - Use as subtle background overlay with 90% opacity black layer on top"
+      }
+    ],
+    "icons": "Lucide React (Default) - Use technical icons like 'Terminal', 'Server', 'Shield', 'Activity', 'Cpu'"
+  },
+  "instructions_to_main_agent": [
+    "1. INSTALL FONTS: Add the Google Fonts import to index.css immediately.",
+    "2. CONFIGURE TAILWIND: Update tailwind.config.js with the 'Cyber-Command' color palette defined above.",
+    "3. OVERRIDE SHADCN: Go into /components/ui and remove 'rounded-md' or 'rounded-lg' classes. Replace with 'rounded-none' or 'rounded-sm'.",
+    "4. CREATE LAYOUT: Build a 'DashboardLayout' component that includes the Sidebar and Topbar.",
+    "5. BUILD TERMINAL: Create a reusable 'Terminal' component that accepts a stream of logs.",
+    "6. USE SONNER: Replace default toasts with Sonner for better stacking and styling.",
+    "7. DATA-TESTID: Ensure every button and input has a data-testid attribute (e.g., 'btn-add-profile', 'input-server-select').",
+    "8. ANIMATIONS: Use 'framer-motion' for subtle entrance animations (opacity + y-shift). Do not over-animate.",
+    "9. ERROR HANDLING: Display errors in the Terminal output area in RED text, not just as toasts."
+  ],
+  "universal_guidelines": [
+    "Avoid gradients on text unless it's a very large heading.",
+    "Never use pure white (#FFFFFF) for text. Use #E5E5E5 or #F5F5F5 to reduce eye strain on dark backgrounds.",
+    "Input fields should feel like command lines.",
+    "Use 'uppercase' for labels and small headers to increase authority.",
+    "Always show a 'loading' state for async actions (connecting to server, fetching profiles)."
+  ]
+}
